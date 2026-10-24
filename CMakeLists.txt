@@ -8,7 +8,8 @@
 
 cmake_minimum_required(VERSION 3.18)
 
-if(NOT CMAKE_BUILD_TYPE)
+# Only pick a default build type when we are the top-level project
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR AND NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Choose the type of build, options are: Debug Release RelWithDebInfo MinSizeRel." FORCE)
 endif()
 
@@ -34,7 +35,7 @@ if(NOT ${CMAKE_TOOLCHAIN_FILE} STREQUAL "")
 endif()
 
 # Build the native 'host' tools (the lemon parser generator) in this dir
-set(HOSTTOOLSDIR "${CMAKE_BINARY_DIR}/host")
+set(HOSTTOOLSDIR "${CMAKE_CURRENT_BINARY_DIR}/host")
 
 # Create a directory in which to build the host tools
 execute_process(COMMAND ${CMAKE_COMMAND} -E make_directory "${HOSTTOOLSDIR}")
@@ -55,7 +56,7 @@ execute_process(COMMAND ${CMAKE_COMMAND}
     -DCMAKE_C_COMPILER=${HOST_CC}
     -DCMAKE_MAKE_PROGRAM=${CMAKE_MAKE_PROGRAM}
     -DHOST_TOOLS_ONLY=1
-    ${CMAKE_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}
     WORKING_DIRECTORY "${HOSTTOOLSDIR}")
 
 # Build the host tools
@@ -63,6 +64,12 @@ execute_process(COMMAND ${CMAKE_COMMAND} --build . --target lemon WORKING_DIRECT
 
 # Build zerotape itself
 message(STATUS "zerotape: Building targets only")
-add_subdirectory(libraries/fortify)
+# A parent project (e.g. one using DPTLib) may already provide Fortify
+if(USE_FORTIFY AND NOT TARGET Fortify)
+    add_subdirectory(libraries/fortify)
+endif()
 add_subdirectory(libraries/zerotape)
-add_subdirectory(platform/generic)
+# Only build the tests and demo when we are the top-level project
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+    add_subdirectory(platform/generic)
+endif()
