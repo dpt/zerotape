@@ -9,16 +9,16 @@
 add_library(zerotape)
 
 set_target_properties(zerotape PROPERTIES
-    VERSION 0.5.0
+    VERSION 0.7.0
     DESCRIPTION "Serialisation library"
-    PUBLIC_HEADER ${CMAKE_SOURCE_DIR}/include/zerotape/zerotape.h
+    PUBLIC_HEADER ${PROJECT_SOURCE_DIR}/include/zerotape/zerotape.h
     C_STANDARD 90)
 
-target_include_directories(zerotape PUBLIC ${CMAKE_SOURCE_DIR}/include)
+target_include_directories(zerotape PUBLIC ${PROJECT_SOURCE_DIR}/include)
 target_include_directories(zerotape PRIVATE ${CMAKE_CURRENT_BINARY_DIR} ${CMAKE_CURRENT_SOURCE_DIR}) # generated sources need a specific include path setting
 
 # Header (so it appears in Xcode)
-target_sources(zerotape PRIVATE ${CMAKE_SOURCE_DIR}/include/zerotape/zerotape.h)
+target_sources(zerotape PRIVATE ${PROJECT_SOURCE_DIR}/include/zerotape/zerotape.h)
 # Ordinary sources
 target_sources(zerotape PRIVATE zt-ast-viz.c zt-ast.c zt-ast.h zt-gramx.h zt-lex-impl.h zt-lex-test.c zt-lex-test.h zt-lex.c zt-lex.h zt-load.c zt-driver.c zt-driver.h zt-run.c zt-run.h zt-save.c zt-walk.c zt-walk.h zt-slab-alloc.c zt-slab-alloc.h) # add regular sources
 # Generated sources
@@ -42,7 +42,7 @@ if (ZT_USE_HEX)
     target_compile_definitions(zerotape PRIVATE ZT_USE_HEX)
 endif()
 
-set(LEMON_SRC ${CMAKE_SOURCE_DIR}/libraries/lemon)
+set(LEMON_SRC ${PROJECT_SOURCE_DIR}/libraries/lemon)
 find_program(LEMON_EXE
     lemon
     PATHS ${HOSTTOOLSDIR}/libraries/lemon
