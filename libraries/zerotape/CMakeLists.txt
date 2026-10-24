@@ -9,7 +9,7 @@
 add_library(zerotape)
 
 set_target_properties(zerotape PROPERTIES
-    VERSION 0.5.0
+    VERSION 0.7.0
     DESCRIPTION "Serialisation library"
     PUBLIC_HEADER ${PROJECT_SOURCE_DIR}/include/zerotape/zerotape.h
     C_STANDARD 90)

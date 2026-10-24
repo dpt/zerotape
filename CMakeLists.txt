@@ -13,7 +13,7 @@ if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR AND NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE "Release" CACHE STRING "Choose the type of build, options are: Debug Release RelWithDebInfo MinSizeRel." FORCE)
 endif()
 
-project(zerotape VERSION 0.5.0 DESCRIPTION "Serialisation library" LANGUAGES C)
+project(zerotape VERSION 0.7.0 DESCRIPTION "Serialisation library" LANGUAGES C)
 
 # If a host tools build was requested, then build them alone
 if(HOST_TOOLS_ONLY)
